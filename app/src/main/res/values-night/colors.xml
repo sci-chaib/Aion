@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : Aion
+  Fichier : colors.xml (values-night)
+  Description : Palette du thème sombre
+  Responsable(s) :
+  - Lamfannan Salma
+-->
+<resources>
+    <color name="primary">#4A8AF4</color>
+    <color name="primary_soft">#1F3358</color>
+    <color name="accent">#FF8A3D</color>
+    <color name="background">#0F1013</color>
+    <color name="card">#1B1D22</color>
+    <color name="text_primary">#ECEEF2</color>
+    <color name="text_secondary">#9AA0AB</color>
+    <color name="divider">#2B2E35</color>
+    <color name="danger">#F28B82</color>
+    <color name="ring_background">#12151B</color>
+    <bool name="light_bars">false</bool>
+</resources>

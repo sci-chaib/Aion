@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : Aion
+  Fichier : bg_button_primary.xml
+  Description : Forme : bouton principal arrondi (bleu)
+  Responsable(s) :
+  - Khatib Salma
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/primary" />
+    <corners android:radius="28dp" />
+</shape>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : Aion
+  Fichier : bg_day_selected.xml
+  Description : Forme : cercle du jour sélectionné dans le calendrier
+  Responsable(s) :
+  - Khatib Salma
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/primary" />
+</shape>

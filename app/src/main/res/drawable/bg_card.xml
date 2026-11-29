@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : Aion
+  Fichier : bg_card.xml
+  Description : Forme : carte blanche arrondie
+  Responsable(s) :
+  - Khatib Salma
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/card" />
+    <corners android:radius="20dp" />
+</shape>
