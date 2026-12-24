@@ -140,7 +140,7 @@
     <string name="perm_line_notif">Notifications: %1$s</string>
     <string name="perm_line_exact">Exact alarms: %1$s</string>
     <string name="perm_line_battery">Unrestricted battery: %1$s</string>
-    <string name="perm_hint">Aion needs all three to ring on time. On Xiaomi / HyperOS also open App info and turn on Autostart, and set Battery saver to “No restrictions”.</string>
+    <string name="perm_hint">Aion needs all three to ring on time.</string>
     <string name="perm_btn_notif">Notifications</string>
     <string name="perm_btn_exact">Exact alarms</string>
     <string name="perm_btn_battery">Battery</string>
