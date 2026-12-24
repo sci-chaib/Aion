@@ -18,13 +18,12 @@ import java.util.List;
 /*
  * Projet : Aion
  * Fichier : AlarmAdapter.java
- * Description : ArrayAdapter qui affiche une alarme dans la liste (heure, libellé, dates,
- *               prochaine sonnerie, interrupteur, PopupMenu Modifier/Supprimer)
+ * Description : ArrayAdapter for one alarm row (time, label, dates, next ring, switch, popup menu)
  * Responsable(s) :
- * - Mainida Yassmine
+ * - Lamfannan Salma
  */
 public class AlarmAdapter extends ArrayAdapter<Alarm> {
-
+    // ========== INTERFACE GRAPHIQUE : LIST ROW ADAPTER ==========
     public interface Listener {
         void onEdit(Alarm alarm);
         void onDelete(Alarm alarm);
@@ -38,7 +37,6 @@ public class AlarmAdapter extends ArrayAdapter<Alarm> {
         this.listener = listener;
     }
 
-    /** Remplace les données et actualise l'affichage. */
     public void refresh(List<Alarm> alarms) {
         clear();
         addAll(alarms);
@@ -61,22 +59,26 @@ public class AlarmAdapter extends ArrayAdapter<Alarm> {
         SwitchCompat sw = convertView.findViewById(R.id.switchEnabled);
         ImageButton btnMore = convertView.findViewById(R.id.btnMore);
 
-        tvTime.setText(FakeData.formatTime(getContext(), alarm.hour, alarm.minute));
+        tvTime.setText(AlarmUtils.formatTime(getContext(), alarm.hour, alarm.minute));
         tvLabel.setText(alarm.label);
         tvDates.setText(buildInfo(alarm));
-        tvNext.setText(FakeData.nextRingText(getContext(), alarm));
+        tvNext.setText(AlarmUtils.nextRingText(getContext(), alarm));
         convertView.setAlpha(alarm.enabled ? 1f : 0.55f);
 
-        // on retire l'écouteur avant setChecked (les vues sont recyclées)
+        // Listener removed before setChecked(): row views are recycled
         sw.setOnCheckedChangeListener(null);
         sw.setChecked(alarm.enabled);
         sw.setOnCheckedChangeListener((button, checked) -> {
             alarm.enabled = checked;
             notifyDataSetChanged();
+
+            // ========== DATABASE : save the new state and (re)schedule the alarm ==========
+            AlarmRepository.get(getContext()).setEnabled(alarm, checked, null);
             listener.onToggle(alarm);
         });
 
         btnMore.setOnClickListener(v -> {
+            // ========== MENUS : PopupMenu (Edit / Delete) ==========
             PopupMenu popup = new PopupMenu(getContext(), v);
             popup.getMenuInflater().inflate(R.menu.menu_alarm_item, popup.getMenu());
             popup.setOnMenuItemClickListener(item -> {
@@ -102,6 +104,6 @@ public class AlarmAdapter extends ArrayAdapter<Alarm> {
         if (a.alertType == Alarm.ALERT_NOTIF) type = c.getString(R.string.alert_notif);
         else if (a.alertType == Alarm.ALERT_BOTH) type = c.getString(R.string.alert_both);
         else type = c.getString(R.string.alert_ring);
-        return FakeData.datesSummary(a) + " · " + repeat + " · " + type;
+        return AlarmUtils.datesSummary(a) + " · " + repeat + " · " + type;
     }
 }

@@ -2,7 +2,7 @@
 <!--
   Projet : Aion
   Fichier : activity_alarm_ring.xml
-  Description : Interface plein écran de sonnerie (Arrêter / Reporter)
+  Description : Full-screen ring screen layout (Stop / Snooze)
   Responsable(s) :
   - Khatib Salma
 -->
@@ -52,16 +52,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvRingTime" />
 
-    <TextView
-        android:id="@+id/tvLifecycle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:textColor="#6B7280"
-        android:textSize="11sp"
-        app:layout_constraintBottom_toTopOf="@id/layoutButtons"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
 
     <LinearLayout
         android:id="@+id/layoutButtons"

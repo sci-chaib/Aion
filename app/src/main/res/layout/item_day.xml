@@ -2,9 +2,9 @@
 <!--
   Projet : Aion
   Fichier : item_day.xml
-  Description : Case d'un jour dans la grille du calendrier (numéro + point d'alarme)
+  Description : Calendar grid cell: day number and alarm dot
   Responsable(s) :
-  - Mainida Yassmine
+  - Lamfannan Salma
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

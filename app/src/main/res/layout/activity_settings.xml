@@ -2,9 +2,9 @@
 <!--
   Projet : Aion
   Fichier : activity_settings.xml
-  Description : Interface des paramètres
+  Description : Settings screen layout
   Responsable(s) :
-  - Lamfannan Salma
+  - Khatib Salma
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -44,10 +44,16 @@
                     android:layout_height="wrap_content"
                     android:text="@string/set_ringtone" />
 
-                <Spinner
-                    android:id="@+id/spRingtone"
+                <TextView
+                    android:id="@+id/tvRingtone"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp" />
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
 
                 <TextView
                     style="@style/SectionTitle"

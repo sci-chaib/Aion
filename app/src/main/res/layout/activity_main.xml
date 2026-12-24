@@ -2,9 +2,9 @@
 <!--
   Projet : Aion
   Fichier : activity_main.xml
-  Description : Interface d'accueil : liste des alarmes
+  Description : Home screen layout: alarm list
   Responsable(s) :
-  - Mainida Yassmine
+  - Lamfannan Salma
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

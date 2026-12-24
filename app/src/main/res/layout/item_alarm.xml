@@ -2,9 +2,9 @@
 <!--
   Projet : Aion
   Fichier : item_alarm.xml
-  Description : Ligne de la liste : une alarme (heure, libellé, dates, prochaine sonnerie, interrupteur)
+  Description : List row: one alarm (time, label, dates, next ring, switch, menu button)
   Responsable(s) :
-  - Mainida Yassmine
+  - Lamfannan Salma
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

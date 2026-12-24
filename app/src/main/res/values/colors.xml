@@ -2,9 +2,9 @@
 <!--
   Projet : Aion
   Fichier : colors.xml
-  Description : Palette de couleurs de l'application (style Horloge Xiaomi + Google Agenda)
+  Description : Color palette (light theme)
   Responsable(s) :
-  - Lamfannan Salma
+  - Khatib Salma
 -->
 <resources>
     <color name="primary">#1A73E8</color>

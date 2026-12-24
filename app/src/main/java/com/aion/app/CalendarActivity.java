@@ -25,15 +25,14 @@ import java.util.List;
 /*
  * Projet : Aion
  * Fichier : CalendarActivity.java
- * Description : Vue calendrier mensuel (style Google Agenda) : jours avec alarmes signalés,
- *               liste des alarmes du jour sélectionné, ajout d'une alarme pour ce jour
+ * Description : Monthly calendar view with the alarms of the selected day
  * Responsable(s) :
- * - Mainida Yassmine
+ * - Lamfannan Salma
  */
 public class CalendarActivity extends AppCompatActivity {
-
-    private final Calendar month = Calendar.getInstance();   // toujours le 1er du mois affiché
+    private final Calendar month = Calendar.getInstance();
     private long selectedDay;
+    private List<Alarm> all = new ArrayList<>();
     private DayAdapter dayAdapter;
     private AlarmAdapter alarmAdapter;
     private TextView tvMonth;
@@ -56,11 +55,12 @@ public class CalendarActivity extends AppCompatActivity {
         toolbar.setNavigationOnClickListener(v -> finish());
 
         month.set(Calendar.DAY_OF_MONTH, 1);
-        selectedDay = FakeData.dayStart(System.currentTimeMillis());
+        selectedDay = AlarmUtils.dayStart(System.currentTimeMillis());
 
         tvMonth = findViewById(R.id.tvMonth);
         tvSelectedDay = findViewById(R.id.tvSelectedDay);
 
+        // ========== INTERFACE GRAPHIQUE : month grid (GridView) ==========
         GridView grid = findViewById(R.id.gridDays);
         dayAdapter = new DayAdapter(buildDays());
         grid.setAdapter(dayAdapter);
@@ -72,9 +72,10 @@ public class CalendarActivity extends AppCompatActivity {
             refreshDayList();
         });
 
+        // ========== INTERFACE GRAPHIQUE : alarms of the selected day (ListView) ==========
         ListView listDay = findViewById(R.id.listDay);
         listDay.setEmptyView(findViewById(R.id.tvEmptyDay));
-        alarmAdapter = new AlarmAdapter(this, FakeData.getForDay(selectedDay), new AlarmAdapter.Listener() {
+        alarmAdapter = new AlarmAdapter(this, new ArrayList<>(), new AlarmAdapter.Listener() {
             @Override
             public void onEdit(Alarm alarm) {
                 openEdit(alarm.id);
@@ -87,7 +88,7 @@ public class CalendarActivity extends AppCompatActivity {
 
             @Override
             public void onToggle(Alarm alarm) {
-                dayAdapter.notifyDataSetChanged();   // met à jour les points
+                dayAdapter.notifyDataSetChanged();
             }
         });
         listDay.setAdapter(alarmAdapter);
@@ -115,30 +116,36 @@ public class CalendarActivity extends AppCompatActivity {
         refreshAll();
     }
 
+    // ========== MONTH NAVIGATION ==========
     private void changeMonth(int delta) {
         month.add(Calendar.MONTH, delta);
-        selectedDay = FakeData.dayStart(month.getTimeInMillis());
+        selectedDay = AlarmUtils.dayStart(month.getTimeInMillis());
         showMonth();
         refreshDayList();
     }
 
     private void showMonth() {
-        tvMonth.setText(capitalize(FakeData.formatDate(month.getTimeInMillis(), "MMMM yyyy")));
+        tvMonth.setText(capitalize(AlarmUtils.formatDate(month.getTimeInMillis(), "MMMM yyyy")));
         dayAdapter.clear();
         dayAdapter.addAll(buildDays());
         dayAdapter.notifyDataSetChanged();
     }
 
     private void refreshDayList() {
-        tvSelectedDay.setText(capitalize(FakeData.formatDate(selectedDay, "EEEE d MMMM")));
-        alarmAdapter.refresh(FakeData.getForDay(selectedDay));
+        tvSelectedDay.setText(capitalize(AlarmUtils.formatDate(selectedDay, "EEEE d MMMM")));
+        alarmAdapter.refresh(AlarmUtils.getForDay(all, selectedDay));
     }
 
+    // ========== DATABASE : load alarms (background thread) ==========
     private void refreshAll() {
-        dayAdapter.notifyDataSetChanged();
-        refreshDayList();
+        AlarmRepository.get(this).getAll(alarms -> {
+            all = alarms;
+            dayAdapter.notifyDataSetChanged();
+            refreshDayList();
+        });
     }
 
+    // ========== NAVIGATION (Intent) AND DIALOGS ==========
     private void openEdit(int alarmId) {
         Intent i = new Intent(this, AlarmEditActivity.class);
         i.putExtra(AlarmEditActivity.EXTRA_MODE, AlarmEditActivity.MODE_EDIT);
@@ -150,25 +157,25 @@ public class CalendarActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.dialog_delete_title)
                 .setMessage(R.string.dialog_delete_message)
-                .setPositiveButton(R.string.btn_delete, (dialog, which) -> {
-                    FakeData.delete(alarm.id);
-                    refreshAll();
-                })
+                .setPositiveButton(R.string.btn_delete, (dialog, which) ->
+                        AlarmRepository.get(this).delete(alarm, this::refreshAll))
                 .setNegativeButton(R.string.btn_cancel, null)
                 .show();
     }
 
-    /** Cases du mois : 0 = case vide avant le 1er (semaine commençant le lundi). */
+    // ========== CALENDAR GRID LOGIC ==========
     private List<Long> buildDays() {
         List<Long> days = new ArrayList<>();
         Calendar c = (Calendar) month.clone();
         c.set(Calendar.DAY_OF_MONTH, 1);
+
+        // Week starts on Monday; 0 = empty cell before the 1st
         int offset = (c.get(Calendar.DAY_OF_WEEK) + 5) % 7;
         for (int i = 0; i < offset; i++) days.add(0L);
         int total = c.getActualMaximum(Calendar.DAY_OF_MONTH);
         for (int d = 1; d <= total; d++) {
             c.set(Calendar.DAY_OF_MONTH, d);
-            days.add(FakeData.dayStart(c.getTimeInMillis()));
+            days.add(AlarmUtils.dayStart(c.getTimeInMillis()));
         }
         return days;
     }
@@ -177,9 +184,8 @@ public class CalendarActivity extends AppCompatActivity {
         return s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1);
     }
 
-    /** Adapter d'une case de jour : numéro + point si une alarme existe. */
+    // ========== ADAPTER : one day cell ==========
     private class DayAdapter extends ArrayAdapter<Long> {
-
         DayAdapter(List<Long> days) {
             super(CalendarActivity.this, 0, days);
         }
@@ -207,7 +213,7 @@ public class CalendarActivity extends AppCompatActivity {
             tv.setText(String.valueOf(c.get(Calendar.DAY_OF_MONTH)));
 
             boolean selected = day == selectedDay;
-            boolean today = day == FakeData.dayStart(System.currentTimeMillis());
+            boolean today = day == AlarmUtils.dayStart(System.currentTimeMillis());
             if (selected) {
                 tv.setBackgroundResource(R.drawable.bg_day_selected);
                 tv.setTextColor(ContextCompat.getColor(getContext(), R.color.white));
@@ -217,7 +223,7 @@ public class CalendarActivity extends AppCompatActivity {
                         today ? R.color.primary : R.color.text_primary));
             }
             tv.setTypeface(null, (selected || today) ? Typeface.BOLD : Typeface.NORMAL);
-            dot.setVisibility(FakeData.hasAlarmOn(day) ? View.VISIBLE : View.INVISIBLE);
+            dot.setVisibility(AlarmUtils.hasAlarmOn(all, day) ? View.VISIBLE : View.INVISIBLE);
             return convertView;
         }
     }

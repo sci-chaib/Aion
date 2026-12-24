@@ -2,9 +2,9 @@
 <!--
   Projet : Aion
   Fichier : activity_alarm_edit.xml
-  Description : Interface de création / modification d'une alarme
+  Description : Create / edit alarm screen layout
   Responsable(s) :
-  - Chaib Mohamed
+  - Mainida Yassmine
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -33,7 +33,7 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Heure : sélecteur à molettes -->
+            <!-- ========== TIME WHEEL PICKER ========== -->
             <LinearLayout
                 style="@style/AionCard"
                 android:layout_width="match_parent"
@@ -83,7 +83,7 @@
                     android:text="@string/btn_clock_view" />
             </LinearLayout>
 
-            <!-- Libellé -->
+            <!-- ========== LABEL ========== -->
             <LinearLayout
                 style="@style/AionCard"
                 android:layout_width="match_parent"
@@ -108,7 +108,7 @@
                     android:textColor="@color/text_primary" />
             </LinearLayout>
 
-            <!-- Dates -->
+            <!-- ========== DATES ========== -->
             <LinearLayout
                 style="@style/AionCard"
                 android:layout_width="match_parent"
@@ -135,7 +135,7 @@
                     android:text="@string/btn_add_date" />
             </LinearLayout>
 
-            <!-- Répétition -->
+            <!-- ========== REPEAT ========== -->
             <LinearLayout
                 style="@style/AionCard"
                 android:layout_width="match_parent"
@@ -218,7 +218,7 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Type d'alerte -->
+            <!-- ========== ALERT TYPE ========== -->
             <LinearLayout
                 style="@style/AionCard"
                 android:layout_width="match_parent"
@@ -279,7 +279,7 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Boutons fixes en bas -->
+    <!-- ========== BOTTOM BUTTONS ========== -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

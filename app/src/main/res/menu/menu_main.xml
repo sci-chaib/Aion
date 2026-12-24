@@ -2,9 +2,9 @@
 <!--
   Projet : Aion
   Fichier : menu_main.xml
-  Description : Menu d'options de l'écran d'accueil (Calendrier, Paramètres, Test sonnerie)
+  Description : Options menu of the home screen (Calendar, Settings, Test ringing)
   Responsable(s) :
-  - Mainida Yassmine
+  - Lamfannan Salma
 -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">

@@ -2,9 +2,9 @@
 <!--
   Projet : Aion
   Fichier : themes.xml
-  Description : Thème global de l'application et styles réutilisables
+  Description : App theme and reusable styles
   Responsable(s) :
-  - Lamfannan Salma
+  - Khatib Salma
 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
 

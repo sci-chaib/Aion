@@ -2,9 +2,9 @@
 <!--
   Projet : Aion
   Fichier : activity_calendar.xml
-  Description : Interface du calendrier mensuel et des alarmes du jour
+  Description : Calendar screen layout: month grid and alarms of the selected day
   Responsable(s) :
-  - Mainida Yassmine
+  - Lamfannan Salma
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

@@ -2,9 +2,9 @@
 <!--
   Projet : Aion
   Fichier : menu_alarm_item.xml
-  Description : PopupMenu associé à chaque alarme de la liste (Modifier / Supprimer)
+  Description : PopupMenu of each alarm (Edit / Delete)
   Responsable(s) :
-  - Mainida Yassmine
+  - Lamfannan Salma
 -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item

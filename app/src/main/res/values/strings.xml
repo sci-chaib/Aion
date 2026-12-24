@@ -2,9 +2,9 @@
 <!--
   Projet : Aion
   Fichier : strings.xml
-  Description : Tous les textes de l'application
+  Description : All the texts of the app
   Responsable(s) :
-  - Lamfannan Salma
+  - Khatib Salma
 -->
 <resources>
     <string name="app_name">Aion</string>
@@ -90,7 +90,6 @@
     <string name="set_notif_default">Default notification timing</string>
     <string name="btn_permissions">Required permissions</string>
     <string name="perm_title">Permissions</string>
-    <string name="perm_message">1. Exact alarms: allow Aion to schedule precise alarms.\n\n2. Notifications: allow Aion to show notifications.\n\n3. Battery: turn off battery optimization for Aion so alarms ring on time.</string>
 
     <!-- Ringing -->
     <string name="ring_title">Alarm</string>
@@ -118,10 +117,44 @@
         <item>10 minutes</item>
         <item>15 minutes</item>
     </string-array>
-    <string-array name="ringtone_options">
-        <item>Classic</item>
-        <item>Digital</item>
-        <item>Soft</item>
-        <item>Bell</item>
+
+    <!-- Alarm engine -->
+    <string name="alarm_in">Alarm in %1$s</string>
+    <string name="dur_days">%1$d d</string>
+    <string name="dur_hours">%1$d h</string>
+    <string name="dur_minutes">%1$d min</string>
+    <string name="dur_less_than_minute">less than a minute</string>
+    <string name="err_past">This alarm is in the past. Pick a later time or date.</string>
+    <string name="notif_permission_denied">Notifications are off: reminders and the ring screen may not appear.</string>
+    <string name="channel_ring">Ringing alarms</string>
+    <string name="channel_ring_fallback">Alarm alerts (backup)</string>
+    <string name="channel_reminder">Alarm reminders</string>
+
+    <!-- Ringtone -->
+    <string name="ringtone_system_default">System alarm sound</string>
+    <string name="ringtone_custom_file">Custom audio file</string>
+
+    <!-- Permissions -->
+    <string name="perm_allowed">Allowed</string>
+    <string name="perm_denied">Not allowed</string>
+    <string name="perm_line_notif">Notifications: %1$s</string>
+    <string name="perm_line_exact">Exact alarms: %1$s</string>
+    <string name="perm_line_battery">Unrestricted battery: %1$s</string>
+    <string name="perm_hint">Aion needs all three to ring on time. On Xiaomi / HyperOS also open App info and turn on Autostart, and set Battery saver to “No restrictions”.</string>
+    <string name="perm_btn_notif">Notifications</string>
+    <string name="perm_btn_exact">Exact alarms</string>
+    <string name="perm_btn_battery">Battery</string>
+
+    <string-array name="ringtone_sources">
+        <item>System alarm sound (default)</item>
+        <item>Pick a system ringtone</item>
+        <item>Choose an audio file (MP3…)</item>
+    </string-array>
+    <string-array name="notif_when">
+        <item>Now</item>
+        <item>In 10 minutes</item>
+        <item>In 1 hour</item>
+        <item>In 1 day</item>
+        <item>In 1 week</item>
     </string-array>
 </resources>

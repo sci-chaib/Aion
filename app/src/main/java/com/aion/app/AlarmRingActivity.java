@@ -1,5 +1,9 @@
 package com.aion.app;
 
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -8,30 +12,50 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-
-import java.util.Calendar;
+import androidx.core.content.ContextCompat;
 
 /*
  * Projet : Aion
  * Fichier : AlarmRingActivity.java
- * Description : Écran plein écran de sonnerie (Arrêter / Reporter). Redéfinit les méthodes
- *               du cycle de vie (onStart, onResume, onPause, onStop, onDestroy) avec des logs.
+ * Description : Full-screen ring screen (Stop / Snooze), shown over the lock screen
  * Responsable(s) :
  * - Khatib Salma
  */
 public class AlarmRingActivity extends AppCompatActivity {
-
-    public static final String EXTRA_ALARM_ID = "alarmId";
     private static final String TAG = "AionLifecycle";
 
-    private TextView tvLifecycle;
-    private final StringBuilder events = new StringBuilder();
+    private TextView tvTime;
+    private TextView tvLabel;
 
+    private int alarmId;
+    private String label = "";
+    private int hour;
+    private int minute;
+
+    private final BroadcastReceiver finishReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            finish();
+        }
+    };
+
+    // ========== NAVIGATION (Intent) ==========
+    public static Intent intent(Context ctx, int id, String label, int hour, int minute) {
+        return new Intent(ctx, AlarmRingActivity.class)
+                .putExtra(AlarmRingService.EXTRA_ALARM_ID, id)
+                .putExtra(AlarmRingService.EXTRA_LABEL, label == null ? "" : label)
+                .putExtra(AlarmRingService.EXTRA_HOUR, hour)
+                .putExtra(AlarmRingService.EXTRA_MINUTE, minute)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+    }
+
+    // ========== LIFECYCLE (logged in Logcat, tag AionLifecycle) ==========
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        Log.d(TAG, "onCreate");
 
-        // Affichage même téléphone verrouillé + écran allumé
+        // ========== ANDROID API : show over the lock screen, wake the screen ==========
         if (Build.VERSION.SDK_INT >= 27) {
             setShowWhenLocked(true);
             setTurnScreenOn(true);
@@ -41,70 +65,78 @@ public class AlarmRingActivity extends AppCompatActivity {
         }
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
+        // ========== INTERFACE GRAPHIQUE ==========
         setContentView(R.layout.activity_alarm_ring);
-        tvLifecycle = findViewById(R.id.tvLifecycle);
-        logEvent("onCreate");
+        tvTime = findViewById(R.id.tvRingTime);
+        tvLabel = findViewById(R.id.tvRingLabel);
+        bind(getIntent());
 
-        TextView tvTime = findViewById(R.id.tvRingTime);
-        TextView tvLabel = findViewById(R.id.tvRingLabel);
-
-        int alarmId = getIntent().getIntExtra(EXTRA_ALARM_ID, 0);
-        final Alarm alarm = FakeData.getById(alarmId);
-        if (alarm != null) {
-            tvTime.setText(FakeData.formatTime(this, alarm.hour, alarm.minute));
-            tvLabel.setText(alarm.label);
-        } else {
-            Calendar now = Calendar.getInstance();
-            tvTime.setText(FakeData.formatTime(this,
-                    now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE)));
-            tvLabel.setText(R.string.ring_test_label);
-        }
-
-        findViewById(R.id.btnStop).setOnClickListener(v -> finish());
-
-        findViewById(R.id.btnSnooze).setOnClickListener(v -> {
-            int minutes = SettingsActivity.snoozeMinutes(this);
-            Toast.makeText(this, getString(R.string.ring_snoozed, minutes), Toast.LENGTH_SHORT).show();
+        findViewById(R.id.btnStop).setOnClickListener(v -> {
+            startService(new Intent(this, AlarmRingService.class).setAction(AlarmRingService.ACTION_STOP));
             finish();
         });
+
+        findViewById(R.id.btnSnooze).setOnClickListener(v -> {
+            startService(AlarmRingService.ringIntent(this, alarmId, label, hour, minute)
+                    .setAction(AlarmRingService.ACTION_SNOOZE));
+            Toast.makeText(this, getString(R.string.ring_snoozed,
+                    SettingsActivity.snoozeMinutes(this)), Toast.LENGTH_SHORT).show();
+            finish();
+        });
+
+        // Closes this screen when the ringing is stopped from elsewhere (notification, auto-stop)
+        ContextCompat.registerReceiver(this, finishReceiver,
+                new IntentFilter(AlarmRingService.ACTION_FINISHED), ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 
-    // ---------- Cycle de vie ----------
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        bind(intent);
+    }
+
+    private void bind(Intent intent) {
+        alarmId = intent.getIntExtra(AlarmRingService.EXTRA_ALARM_ID, 0);
+        String l = intent.getStringExtra(AlarmRingService.EXTRA_LABEL);
+        label = l == null ? "" : l;
+        hour = intent.getIntExtra(AlarmRingService.EXTRA_HOUR, 0);
+        minute = intent.getIntExtra(AlarmRingService.EXTRA_MINUTE, 0);
+        tvTime.setText(AlarmUtils.formatTime(this, hour, minute));
+        tvLabel.setText(label.isEmpty() ? getString(R.string.ring_title) : label);
+    }
 
     @Override
     protected void onStart() {
         super.onStart();
-        logEvent("onStart");
+        Log.d(TAG, "onStart");
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        logEvent("onResume");
+        Log.d(TAG, "onResume");
     }
 
     @Override
     protected void onPause() {
-        logEvent("onPause");
+        Log.d(TAG, "onPause");
         super.onPause();
     }
 
     @Override
     protected void onStop() {
-        logEvent("onStop");
+        Log.d(TAG, "onStop");
         super.onStop();
     }
 
     @Override
     protected void onDestroy() {
         Log.d(TAG, "onDestroy");
+        try {
+            unregisterReceiver(finishReceiver);
+        } catch (IllegalArgumentException ignored) {
+        }
         super.onDestroy();
-    }
-
-    private void logEvent(String name) {
-        Log.d(TAG, name);
-        if (events.length() > 0) events.append(" → ");
-        events.append(name);
-        if (tvLifecycle != null) tvLifecycle.setText(events.toString());
     }
 }

@@ -2,9 +2,9 @@
 <!--
   Projet : Aion
   Fichier : colors.xml (values-night)
-  Description : Palette du thème sombre
+  Description : Color palette (dark theme)
   Responsable(s) :
-  - Lamfannan Salma
+  - Khatib Salma
 -->
 <resources>
     <color name="primary">#4A8AF4</color>
